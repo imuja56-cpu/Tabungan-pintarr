@@ -1,0 +1,17 @@
+TABUNGAN PINTAR — Paket aplikasi Android (PWA)
+
+Isi:
+- index.html: aplikasi
+- manifest.webmanifest dan sw.js: dukungan instalasi/offline
+
+Cara memakai:
+1. Upload seluruh isi folder ini ke hosting HTTPS (misalnya GitHub Pages atau hosting web Anda).
+2. Buka alamatnya melalui Chrome di Android.
+3. Pilih menu Chrome (⋮) > "Tambahkan ke layar utama" atau "Install app".
+4. Buka ikon Tabungan Pintar dari layar utama.
+
+Catatan:
+- Ini adalah aplikasi web progresif (PWA), bukan APK yang dipasang lewat Play Store.
+- Data disimpan lokal di browser/perangkat. Jika cache/data browser dihapus atau ganti perangkat, data dapat hilang.
+- Gunakan tombol "Unduh cadangan JSON" secara berkala.
+- Saldo dihitung dari transaksi yang dicatat; masukkan saldo awal sebagai transaksi uang masuk bila diperlukan.

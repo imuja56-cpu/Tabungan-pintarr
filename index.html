@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#126b50"><meta name="description" content="Aplikasi pencatatan dan target tabungan pribadi">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Tabungan Pintar</title>
+<style>
+:root{--green:#126b50;--bg:#f3f7f5;--card:#fff;--ink:#18332a;--muted:#688078;--red:#b54747;--line:#e2ebe6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--green);color:#fff;padding:22px 18px 26px;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:23px}header p{margin:5px 0 0;opacity:.85;font-size:13px}
+main{max-width:760px;margin:auto;padding:14px 14px 88px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:-5px}
+.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:0 3px 12px #163d2b0a}
+.kicker{font-size:12px;color:var(--muted)}.amount{font-size:21px;font-weight:750;margin-top:5px;overflow-wrap:anywhere}
+.panel{margin-top:12px}.panel h2{font-size:16px;margin:0 0 12px}
+.progress{height:11px;background:#e5eee9;border-radius:20px;overflow:hidden}.bar{height:100%;background:#1a9a6b;width:0}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.small{font-size:12px;color:var(--muted)}
+nav{display:flex;gap:7px;overflow:auto;margin:14px 0 10px;padding-bottom:3px}
+nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 12px;border-radius:20px}
+nav button.active{background:var(--green);color:#fff;border-color:var(--green)}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}
+input,select{width:100%;padding:11px;border:1px solid #d5e2db;border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+button.primary{background:var(--green);color:#fff;border:0;border-radius:11px;padding:12px 15px;font-weight:650}
+button.secondary{background:#edf5f0;color:var(--green);border:1px solid #d5e6dc;border-radius:10px;padding:10px}
+button.danger{background:#fff0f0;color:var(--red);border:1px solid #f0d5d5;border-radius:10px;padding:10px}
+form .grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tx{padding:11px 0;border-bottom:1px solid var(--line)}.tx:last-child{border:0}.pos{color:#16845c;font-weight:700}.neg{color:var(--red);font-weight:700}
+.hidden{display:none!important}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:11px;margin:22px 0}
+@media(min-width:600px){main{padding-top:20px}.cards{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><h1>🌱 Tabungan Pintar</h1><p>Catat uang, kendalikan pengeluaran, capai targetmu.</p></header>
+<main>
+<section class="cards">
+ <div class="card"><div class="kicker">Saldo tersedia</div><div class="amount" id="balance">Rp0</div></div>
+ <div class="card"><div class="kicker">Total tabungan</div><div class="amount" id="saved">Rp0</div></div>
+ <div class="card"><div class="kicker">Dana darurat</div><div class="amount" id="emergency">Rp0</div></div>
+ <div class="card"><div class="kicker">Sisa utang</div><div class="amount" id="debt">Rp0</div></div>
+</section>
+<section class="panel">
+ <div class="row"><h2>Target tabungan</h2><strong id="pct">0%</strong></div>
+ <div class="amount" id="targetAmount">Rp10.000.000</div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div class="row small" style="margin-top:8px"><span id="savedOfTarget">Rp0 terkumpul</span><span id="remaining">Kurang Rp10.000.000</span></div>
+ <label for="targetInput">Ubah target (Rp)</label><div class="row"><input id="targetInput" type="number" min="1" value="10000000"><button class="secondary" id="saveTarget">Simpan</button></div>
+</section>
+<nav>
+<button class="active" data-tab="entry">Catat transaksi</button><button data-tab="report">Ringkasan</button><button data-tab="history">Riwayat</button><button data-tab="settings">Pengaturan</button>
+</nav>
+<section id="entry" class="panel">
+<h2>Tambah catatan keuangan</h2>
+<form id="txForm">
+ <div class="grid">
+  <div><label>Tanggal</label><input id="date" type="date" required></div>
+  <div><label>Jenis</label><select id="type"><option value="income">Uang masuk</option><option value="expense">Pengeluaran</option><option value="saving">Setoran tabungan</option><option value="emergency">Dana darurat</option><option value="investment">Investasi</option><option value="asset">Aset produktif</option><option value="debtpay">Bayar utang</option><option value="debtnew">Tambah utang</option></select></div>
+ </div>
+ <label>Kategori / keterangan</label><input id="note" placeholder="Contoh: Gaji, makan, transportasi" required>
+ <label>Jumlah (Rp)</label><input id="amount" type="number" min="1" step="1" placeholder="Contoh: 50000" required>
+ <div class="actions"><button class="primary" type="submit">Simpan transaksi</button></div>
+</form>
+<p class="small">Setoran tabungan, dana darurat, investasi, dan aset produktif dipisahkan dari saldo belanja. Semua catatan tersimpan di perangkat ini.</p>
+</section>
+<section id="report" class="panel hidden">
+<h2>Ringkasan keuangan</h2>
+<div class="row tx"><span>Uang masuk</span><strong class="pos" id="rIncome">Rp0</strong></div>
+<div class="row tx"><span>Pengeluaran</span><strong class="neg" id="rExpense">Rp0</strong></div>
+<div class="row tx"><span>Tabungan</span><strong id="rSaving">Rp0</strong></div>
+<div class="row tx"><span>Dana darurat</span><strong id="rEmergency">Rp0</strong></div>
+<div class="row tx"><span>Investasi</span><strong id="rInvestment">Rp0</strong></div>
+<div class="row tx"><span>Aset produktif</span><strong id="rAsset">Rp0</strong></div>
+<div class="row tx"><span>Pembayaran utang</span><strong id="rDebtPay">Rp0</strong></div>
+<div class="row tx"><span>Utang baru</span><strong id="rDebtNew">Rp0</strong></div>
+</section>
+<section id="history" class="panel hidden">
+<div class="row"><h2>Riwayat transaksi</h2><button class="secondary" id="export">Ekspor CSV</button></div>
+<div id="transactions"><p class="small">Belum ada transaksi.</p></div>
+</section>
+<section id="settings" class="panel hidden">
+<h2>Pengaturan & keamanan data</h2>
+<p class="small">Data disimpan secara lokal di browser/perangkat ini. Ekspor CSV secara berkala sebagai cadangan. Menghapus data tidak dapat dibatalkan.</p>
+<div class="actions"><button class="secondary" id="backup">Unduh cadangan JSON</button><button class="danger" id="reset">Hapus semua data</button></div>
+</section>
+<footer>Tabungan Pintar • Versi 1.0 • Bukan aplikasi bank</footer>
+</main>
+<script>
+const KEY='tabungan-pintar-v1';
+let state=JSON.parse(localStorage.getItem(KEY)||'{"target":10000000,"tx":[]}');
+const $=id=>document.getElementById(id);
+const fmt=n=>'Rp'+Math.round(n||0).toLocaleString('id-ID');
+const labels={income:'Uang masuk',expense:'Pengeluaran',saving:'Tabungan',emergency:'Dana darurat',investment:'Investasi',asset:'Aset produktif',debtpay:'Bayar utang',debtnew:'Tambah utang'};
+function sum(type){return state.tx.filter(t=>t.type===type).reduce((a,t)=>a+t.amount,0)}
+function persist(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function render(){
+ const income=sum('income'),expense=sum('expense'),saving=sum('saving'),emergency=sum('emergency'),investment=sum('investment'),asset=sum('asset'),debtpay=sum('debtpay'),debtnew=sum('debtnew');
+ const balance=income-expense-saving-emergency-investment-asset-debtpay+debtnew;
+ const pct=state.target?Math.min(100,Math.round(saving/state.target*100)):0;
+ $('balance').textContent=fmt(balance);$('saved').textContent=fmt(saving);$('emergency').textContent=fmt(emergency);$('debt').textContent=fmt(Math.max(0,debtnew-debtpay));
+ $('targetAmount').textContent=fmt(state.target);$('pct').textContent=pct+'%';$('bar').style.width=pct+'%';$('savedOfTarget').textContent=fmt(saving)+' terkumpul';$('remaining').textContent='Kurang '+fmt(Math.max(0,state.target-saving));$('targetInput').value=state.target;
+ [['rIncome',income],['rExpense',expense],['rSaving',saving],['rEmergency',emergency],['rInvestment',investment],['rAsset',asset],['rDebtPay',debtpay],['rDebtNew',debtnew]].forEach(([id,n])=>$(id).textContent=fmt(n));
+ const list=[...state.tx].sort((a,b)=>b.date.localeCompare(a.date));
+ $('transactions').innerHTML=list.length?list.map(t=>`<div class="tx row"><div><strong>${escapeHtml(t.note)}</strong><div class="small">${t.date} • ${labels[t.type]}</div></div><div style="text-align:right"><strong class="${['income','debtnew'].includes(t.type)?'pos':'neg'}">${['income','debtnew'].includes(t.type)?'+':'−'}${fmt(t.amount)}</strong><br><button class="danger" data-del="${t.id}" style="padding:5px 8px;margin-top:5px">Hapus</button></div></div>`).join(''):'<p class="small">Belum ada transaksi.</p>';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('date').value=new Date().toISOString().slice(0,10);
+$('txForm').addEventListener('submit',e=>{e.preventDefault();const amount=Number($('amount').value);if(!amount||amount<1)return;state.tx.push({id:Date.now().toString(),date:$('date').value,type:$('type').value,note:$('note').value.trim(),amount});$('note').value='';$('amount').value='';persist();});
+$('saveTarget').onclick=()=>{const n=Number($('targetInput').value);if(n>0){state.target=n;persist()}};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));['entry','report','history','settings'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));});
+$('transactions').addEventListener('click',e=>{const id=e.target.dataset.del;if(id&&confirm('Hapus transaksi ini?')){state.tx=state.tx.filter(t=>t.id!==id);persist()}});
+function download(name,data,type){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+$('export').onclick=()=>{const rows=[['Tanggal','Jenis','Keterangan','Jumlah'],...state.tx.map(t=>[t.date,labels[t.type],t.note,t.amount])];download('riwayat-tabungan.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv;charset=utf-8')};
+$('backup').onclick=()=>download('cadangan-tabungan.json',JSON.stringify(state,null,2),'application/json');
+$('reset').onclick=()=>{if(confirm('Yakin menghapus seluruh transaksi dan target? Unduh cadangan terlebih dahulu jika diperlukan.')){state={target:10000000,tx:[]};persist()}};
+render();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
