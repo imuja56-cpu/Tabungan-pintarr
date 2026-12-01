@@ -1,0 +1,9 @@
+{
+  "name": "Tabungan Pintar",
+  "short_name": "Tabungan",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f7f5",
+  "theme_color": "#126b50",
+  "icons": []
+}
